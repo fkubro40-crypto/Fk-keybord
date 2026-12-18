@@ -27,6 +27,7 @@ jobs:
           include ':app'
           EOF
       - run: sed -i 's|<application|<uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" /><application|' app/src/main/AndroidManifest.xml
+      - run: sed -i 's|(e.getSource()&InputDevice.SOURCE_MOUSE)!=0|(e.getSource()\&InputDevice.SOURCE_MOUSE)==InputDevice.SOURCE_MOUSE|g; s|(e.getSource()&InputDevice.SOURCE_MOUSE)==0|(e.getSource()\&InputDevice.SOURCE_MOUSE)!=InputDevice.SOURCE_MOUSE|g' app/src/main/java/com/glass/keyboard/OverlayService.java
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v3
